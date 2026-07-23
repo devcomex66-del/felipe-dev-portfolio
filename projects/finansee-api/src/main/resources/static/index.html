@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FinanSee — painel moderno de controle financeiro pessoal.">
+  <title>FinanSee — Controle financeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/"><span class="logo">F</span> Finan<span>See</span></a>
+    <nav>
+      <a class="active" href="#overview">▦ <span>Visão geral</span></a>
+      <a href="#transactions">↔ <span>Transações</span></a>
+    </nav>
+    <div class="aside-footer">
+      <small>STATUS DA API</small>
+      <p><i></i> Sistema conectado</p>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">PAINEL FINANCEIRO</p>
+        <h1>Olá, seja bem-vindo.</h1>
+        <p class="subtitle">Acompanhe seu dinheiro de forma simples e inteligente.</p>
+      </div>
+      <button class="theme" id="themeButton" aria-label="Alternar tema">☾</button>
+    </header>
+
+    <section class="summary" id="overview">
+      <article class="balance">
+        <div><span>SALDO ATUAL</span><strong id="balance">R$ 0,00</strong></div>
+        <div class="card-icon">◈</div>
+      </article>
+      <article>
+        <div><span>RECEITAS</span><strong id="income">R$ 0,00</strong><small>Entradas registradas</small></div>
+        <div class="card-icon income">↗</div>
+      </article>
+      <article>
+        <div><span>DESPESAS</span><strong id="expenses">R$ 0,00</strong><small>Saídas registradas</small></div>
+        <div class="card-icon expense">↘</div>
+      </article>
+    </section>
+
+    <section class="content" id="transactions">
+      <div class="section-head">
+        <div><h2>Transações recentes</h2><p id="transactionCount">Carregando...</p></div>
+        <button class="primary" id="openForm">＋ Nova transação</button>
+      </div>
+      <div class="filters">
+        <label class="search">⌕ <input id="search" type="search" placeholder="Buscar por descrição ou categoria"></label>
+        <select id="typeFilter" aria-label="Filtrar por tipo">
+          <option value="ALL">Todas</option>
+          <option value="INCOME">Receitas</option>
+          <option value="EXPENSE">Despesas</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th></th></tr></thead>
+          <tbody id="transactionList"></tbody>
+        </table>
+        <div class="empty" id="emptyState" hidden>
+          <span>↔</span><h3>Nenhuma transação encontrada</h3><p>Adicione sua primeira movimentação financeira.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm">
+      <div class="dialog-head">
+        <div><p class="eyebrow">NOVA MOVIMENTAÇÃO</p><h2>Adicionar transação</h2></div>
+        <button type="button" class="close" id="closeForm" aria-label="Fechar">×</button>
+      </div>
+      <label>Descrição<input id="description" required maxlength="100" placeholder="Ex.: Salário, supermercado..."></label>
+      <div class="form-grid">
+        <label>Valor<input id="amount" required type="number" min="0.01" step="0.01" placeholder="0,00"></label>
+        <label>Tipo<select id="type"><option value="INCOME">Receita</option><option value="EXPENSE">Despesa</option></select></label>
+      </div>
+      <div class="form-grid">
+        <label>Categoria<input id="category" required maxlength="40" placeholder="Ex.: Trabalho"></label>
+        <label>Data<input id="date" required type="date"></label>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="primary submit" type="submit">Salvar transação</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

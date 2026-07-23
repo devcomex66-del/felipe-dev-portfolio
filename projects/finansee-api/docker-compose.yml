@@ -1,0 +1,11 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: finansee
+      POSTGRES_USER: finansee
+      POSTGRES_PASSWORD: finansee
+    ports: ["5432:5432"]
+    volumes: ["finansee_data:/var/lib/postgresql/data"]
+volumes:
+  finansee_data:

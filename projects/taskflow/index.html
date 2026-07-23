@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — um gerenciador de tarefas moderno feito com JavaScript.">
+  <title>TaskFlow — Organize seu dia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Página inicial TaskFlow">
+        <span class="brand-mark">✓</span><span>Task<span>Flow</span></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <button class="nav-item active" data-filter="all"><span>◫</span> Todas <b id="allCount">0</b></button>
+        <button class="nav-item" data-filter="today"><span>◷</span> Hoje <b id="todayCount">0</b></button>
+        <button class="nav-item" data-filter="important"><span>◇</span> Importantes <b id="importantCount">0</b></button>
+        <button class="nav-item" data-filter="completed"><span>✓</span> Concluídas <b id="completedCount">0</b></button>
+      </nav>
+      <div class="sidebar-note">
+        <span>PROGRESSO DA SEMANA</span>
+        <strong id="progressText">0% concluído</strong>
+        <div class="progress"><i id="progressBar"></i></div>
+        <p>Um passo de cada vez.</p>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow" id="greeting">BOM DIA</p>
+          <h1>Vamos fazer acontecer.</h1>
+          <p class="subtitle">Organize suas prioridades e avance no que importa.</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☾</button>
+      </header>
+
+      <section class="overview" aria-label="Resumo">
+        <article><span>PENDENTES</span><strong id="pendingStat">0</strong><small>tarefas para focar</small></article>
+        <article><span>CONCLUÍDAS</span><strong id="doneStat">0</strong><small>continue assim</small></article>
+        <article class="accent-card"><span>PRODUTIVIDADE</span><strong id="productivityStat">0%</strong><small>do seu plano concluído</small></article>
+      </section>
+
+      <section class="workspace">
+        <div class="toolbar">
+          <div>
+            <h2 id="listTitle">Todas as tarefas</h2>
+            <p id="taskSummary">Nenhuma tarefa cadastrada</p>
+          </div>
+          <button class="primary" id="openModal"><span>＋</span> Nova tarefa</button>
+        </div>
+        <div class="search-row">
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar tarefas..." autocomplete="off"></label>
+          <select id="categoryFilter" aria-label="Filtrar por categoria">
+            <option value="all">Todas as categorias</option>
+            <option value="Trabalho">Trabalho</option>
+            <option value="Estudos">Estudos</option>
+            <option value="Pessoal">Pessoal</option>
+          </select>
+        </div>
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <span>✓</span><h3>Tudo organizado por aqui</h3><p>Crie uma nova tarefa e comece a avançar.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="taskModal">
+    <form id="taskForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">NOVO OBJETIVO</p><h2>Adicionar tarefa</h2></div><button type="button" id="closeModal" aria-label="Fechar">×</button></div>
+      <label>Título<input id="taskTitle" required maxlength="80" placeholder="O que precisa ser feito?"></label>
+      <div class="form-grid">
+        <label>Categoria<select id="taskCategory"><option>Trabalho</option><option>Estudos</option><option>Pessoal</option></select></label>
+        <label>Prazo<input id="taskDate" type="date"></label>
+      </div>
+      <label class="check-label"><input id="taskImportant" type="checkbox"> Marcar como importante</label>
+      <button class="primary submit" type="submit">Criar tarefa</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
