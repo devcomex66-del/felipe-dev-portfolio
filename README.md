@@ -35,6 +35,12 @@ npx serve .
 
 Cada projeto possui seu próprio README com instruções e decisões técnicas.
 
+## Publicação
+
+- O portfólio, TaskFlow e Nexo Studio são publicados automaticamente pelo GitHub Pages.
+- O `render.yaml` configura a API FinanSee e um PostgreSQL no Render.
+- O Insight Sales pode ser publicado no Streamlit Community Cloud usando `projects/insight-sales/app.py` como arquivo principal.
+
 ## Contato
 
 Os links profissionais e o e-mail serão atualizados antes da divulgação final.
