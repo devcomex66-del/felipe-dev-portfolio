@@ -8,7 +8,7 @@ Portfólio profissional com projetos em Java, Python, JavaScript e desenvolvimen
 |---|---|---|
 | [TaskFlow](projects/taskflow) | JavaScript | Gerenciador de tarefas com filtros e persistência local |
 | [FinanSee](projects/finansee-api) | Java | API financeira com Spring Boot, JPA e dashboard |
-| [Insight Sales](projects/insight-sales) | Python | Dashboard de análise de vendas com Pandas e Streamlit |
+| [Insight Sales](projects/insight-sales) | Python | [Dashboard público](https://felipe-dev-portfolio-eq4jdivn3iqrxdhitnr7ns.streamlit.app/) de análise de vendas com Pandas e Streamlit |
 | [Nexo Studio](projects/nexo-studio) | Web | Landing page responsiva, animada e acessível |
 
 ## Estrutura
